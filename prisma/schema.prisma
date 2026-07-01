@@ -1,0 +1,89 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  name      String
+  avatar    String?
+  role      Role     @default(ADMIN)
+  isActive  Boolean  @default(true)
+  lastLogin DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum SkillCategory {
+  FRONTEND
+  BACKEND
+  TOOLS
+  OTHERS
+}
+
+model Skill {
+  id        String        @id @default(uuid())
+  name      String
+  iconName  String
+  category  SkillCategory @default(FRONTEND)
+  createdAt DateTime      @default(now())
+}
+
+model Experience {
+  id           String   @id @default(uuid())
+  title        String
+  company      String
+  location     String?
+  startDate    DateTime
+  endDate      DateTime?
+  current      Boolean  @default(false)
+  description  String?
+  technologies String[]
+  sortOrder    Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Portfolio {
+  id           String   @id @default(uuid())
+  title        String
+  description  String   @db.Text
+  imageUrl     String
+  demoUrl      String?
+  repoUrl      String?
+  caseType     String?
+  caseProblem  String?  @db.Text
+  caseSolution String?  @db.Text
+  caseResult   String?  @db.Text
+  tags         String[] @default([])
+  features     String[] @default([])
+  createdAt    DateTime @default(now())
+}
+
+model Document {
+  id         String   @id @default(uuid())
+  name       String
+  fileUrl    String
+  previewUrl String?
+  category   String
+  size       Int
+  createdAt  DateTime @default(now())
+}
+
+model Contact {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  message   String   @db.Text
+  createdAt DateTime @default(now())
+}
